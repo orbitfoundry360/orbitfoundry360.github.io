@@ -1358,3 +1358,54 @@ body:has(dialog[open]) > .moment89 {display:none}
 .erase128 button{position:absolute;bottom:7%;right:6%;width:auto;background:#111;color:#ccc}
 .notes128{margin:8px 0;padding:10px;background:#ffffff08;border-radius:10px;font-size:14px}
 .notes128 input{display:block;width:100%;font-size:16px;padding:9px;background:#151c22;color:#fff;border:1px solid #ffffff24;border-radius:7px}
+
+/* The two openings share a cover layout. Keep this dialog independent of the shop. */
+#modal:has(.life-choice){
+  --inset:clamp(12px,3.8vw,18px);
+  width:min(460px,calc(100vw - 24px));height:fit-content;max-height:min(92svh,calc(100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 16px));
+  background:#182025;border:1px solid #ffffff26;border-radius:24px;
+  box-shadow:0 18px 60px #04090e66
+}
+#modal:has(.life-choice)::backdrop{
+  background:#080e14bd;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)
+}
+#modal:has(.life-choice) .modal-header{
+  min-height:0;padding:12px var(--inset) 10px;
+  background:#182025;border:0;gap:5px
+}
+#modal:has(.life-choice) .modal-header::before,
+#modal:has(.life-choice) .modal-header::after{display:none}
+#modal:has(.life-choice) #modalTitle{
+  font:600 clamp(18px,5.1vw,22px)/1.5 "Evening Pages",serif;
+  margin:0 auto 0 4px;color:#fff3df;letter-spacing:-.04em
+}
+#modal:has(.life-choice) #modalBody{padding:0 var(--inset) var(--inset)}
+.life-choice{display:grid;gap:clamp(10px,1.7vh,15px)}
+#modal .life-choice button{
+  position:relative;isolation:isolate;display:flex;flex-direction:column;
+  align-items:stretch;justify-content:flex-end;gap:5px;
+  min-height:clamp(185px,min(66vw,34svh),282px);width:100%;
+  margin:0;padding:clamp(14px,4.6vw,22px);text-align:left;
+  color:#fff8e9;background:#19242a;border:0;border-radius:16px;
+  overflow:hidden;word-break:keep-all;white-space:normal;box-shadow:none
+}
+.life-art,.life-art::after{position:absolute;inset:0;border-radius:inherit}
+.life-art{display:flex;z-index:-1;overflow:hidden}
+.life-art img{display:block;width:100%;height:100%;object-fit:cover}
+.life-art.triptych img{width:calc(100% / 3);object-position:56% 45%}
+.life-art.triptych img:nth-child(2){object-position:32% 45%}
+.life-art.triptych img:last-child{object-position:65% 45%}
+.life-art::after{
+  content:"";background:linear-gradient(180deg,#09121700 22%,#0b131853 44%,#0a1218d9 75%,#091117 100%);
+  box-shadow:inset 0 0 0 1px #fff3dd30
+}
+.life-choice .life-label{font:650 13px/1.5 var(--ui);color:#c3f1e3;text-shadow:0 1px 4px #060b10,0 0 10px #060b10}
+#modes125 .life-label{color:#ffdda7}
+.life-choice b{
+  display:flex;align-items:center;justify-content:space-between;
+  font:600 clamp(25px,7.6vw,34px)/1.3 "Evening Pages",serif;letter-spacing:-.045em
+}
+.life-choice svg{width:24px;height:24px}
+.life-choice .life-caption{font:450 clamp(13px,3.55vw,15px)/1.5 var(--ui);letter-spacing:-.025em;color:#e0e4e4}
+#modal .life-choice button:focus-visible{outline:2px solid #f8d69e;outline-offset:3px}
+#modal .life-choice button:active{filter:brightness(.84)}
