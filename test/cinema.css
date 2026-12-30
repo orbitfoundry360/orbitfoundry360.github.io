@@ -1558,3 +1558,103 @@ body:has(dialog[open]) > .moment89 {display:none}
 
 .power136{color:#d8e6df;font:500 15px/1.55 var(--ui);margin:4px 0 12px;word-break:keep-all;overflow-wrap:anywhere}
 .power136 small{display:block;font-size:13px;color:#bdc9c9}
+
+/* First January. Keep the full-height picker and move calculations below the fold. */
+#setup[data-stage=path]{
+ --side:clamp(16px,5.6vw,28px);--key-height:48px;--space138:clamp(10px,1.85dvh,18px);
+ min-height:0;height:100dvh;overflow-y:auto;justify-content:flex-start;
+ padding-bottom:calc(14px + env(safe-area-inset-bottom));scroll-padding-bottom:calc(12px + env(safe-area-inset-bottom))
+}
+#setup[data-stage=path] .portrait-stage{
+ flex:0 0 clamp(164px,33dvh,420px);min-height:calc(147px + env(safe-area-inset-top))
+}
+#setup[data-stage=path] .portrait-stage::after{background:linear-gradient(#13181919,transparent 34%,#171a1d66 65%,var(--bg))}
+#setup[data-stage=path] #characterForm{flex:none;gap:clamp(14px,2.2dvh,22px);margin-top:-30px;padding:0}
+#setup[data-stage=path] #characterForm .new-heading{display:block;margin:0;padding:0;text-align:left}
+#setup[data-stage=path] #characterForm .new-heading #setupTitle{
+ text-align:center;margin:0;position:static;width:auto;height:auto;clip-path:none;font:400 clamp(23px,6.2vw,29px)/1.4 var(--heading);
+ letter-spacing:-.045em;text-shadow:0 2px 10px #101517;color:#f6ead5
+}
+#setup[data-stage=path] #characterForm .new-heading #startPreview{font:500 14px/1.5 var(--ui);margin-top:3px;color:#c8ceca;white-space:normal}
+#setup[data-stage=path] #characterForm #direction{gap:clamp(12px,2dvh,20px)}
+#setup #characterForm #direction legend,#setup #firstWeek p{margin:0 0 6px;padding:0;font:550 14px/1.5 var(--ui);color:#c6cecd}
+#setup #firstWeek p{margin-top:var(--space138);text-align:left}
+#setup #characterForm #direction :is(#firstShift,#campus){
+ background:#eaf5fc0a;border:1px solid #ccd8d922;box-shadow:none;letter-spacing:-.025em;color:#f3f1e9
+}
+#setup #characterForm #direction #campus{flex-wrap:wrap;min-height:var(--key-height)}
+#setup #characterForm #campus span,#setup #firstHourly{font:500 13px/1.45 var(--ui);color:#c2cec9}
+#setup #firstHourly{float:right}
+#setup #firstWeek .week{margin:0;gap:6px}
+#setup #firstWeek .week button{font:600 15px var(--ui);padding:0;color:#ccd3d4;background:#ffffff08;border:1px solid #ffffff13}
+#setup #firstWeek .week button[aria-pressed=true]{background:#afd9ca;color:#172925;border-color:transparent}
+#firstDetails{margin:-6px 0;text-align:left;min-width:0}
+#firstDetails>summary,.bank138 summary{cursor:pointer;display:flex;align-items:center;min-height:44px;gap:9px;color:#b6c9c4;font:550 14px var(--ui);list-style:none}
+#firstDetails summary::-webkit-details-marker,.bank138 summary::-webkit-details-marker{display:none}
+#firstDetails>summary:before,.bank138 summary:before{content:"";width:6px;height:6px;border-right:1.5px solid;border-bottom:1.5px solid;transform:rotate(45deg);margin:-3px 2px 0 3px;transition:transform .18s}
+#firstDetails[open]>summary:before,.bank138 details[open] summary:before{transform:rotate(225deg);margin-top:3px}
+.terms138{padding:6px 0 10px;font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:no-preference){
+ #firstDetails[open] .terms138{animation:firstOpen138 .22s ease-out}
+ @keyframes firstOpen138{from{opacity:0;transform:translateY(-6px)}}
+}
+#setup #firstDetails :is(.duration,.contract-load){margin:0;padding:5px 0;min-height:34px}
+#setup #direction #firstDetails :is(#tuitionHint,#pathHint){display:block;font:500 13px/1.65 var(--ui);text-align:left;padding:0;margin:4px 0}
+#firstRisk{margin:-6px 0 0;font:500 13px/1.5 var(--ui);color:#efbcaa;text-align:left}
+#firstRisk:empty,#setup #direction #firstDetails :empty:not(input){display:none}
+#setup #direction #payPreview:not(:empty){
+ margin:0;padding:0;background:none;box-shadow:none;border:0;display:grid;grid-template-columns:minmax(0,1fr);
+ grid-template-rows:auto;gap:5px;white-space:normal
+}
+#setup #direction #payPreview div{margin:0;display:flex;min-height:0;gap:10px;flex-wrap:wrap;border-radius:0;background:none}
+#setup #direction #payPreview div dt::before{display:none}
+#setup #direction #payPreview div :is(dt,dd){font:500 14px/1.4 var(--ui);color:#bac4c4}
+#setup #direction #payPreview dd{margin-left:auto;text-align:right;overflow-wrap:anywhere}
+#setup #direction #payPreview div:last-child{grid-area:auto;margin-top:5px;padding-top:10px;border-top:1px solid #ffffff19}
+#setup #direction #payPreview div:last-child dt{font-size:15px;color:#f1ede3}
+#setup #direction #payPreview div:last-child dd{font-size:23px;font-weight:700;color:#b9dace}
+#setup #direction #payPreview[data-state=debt] div:last-child dd{color:#eca99f}
+#setup[data-stage=path] #characterForm .start-key{min-height:52px;height:auto;white-space:normal}
+@media(max-height:760px){
+ #setup[data-stage=path]{--space138:10px;--key-height:44px}
+ #setup[data-stage=path] .portrait-stage{flex-basis:clamp(145px,28dvh,210px)}
+}
+#modal.market-modal .category-nav[aria-label="투자 종류"]{display:flex;flex-wrap:wrap;gap:1px}
+#modal.market-modal .category-nav[aria-label="투자 종류"] button{
+ flex:1 0 auto;min-height:44px;min-width:38px;padding:0 2px;font:600 13px/1.4 var(--ui);letter-spacing:-.04em
+}
+#modal.market-modal .category-nav[aria-label="투자 종류"] svg{display:none}
+.bank138{color:var(--ink);padding-bottom:calc(12px + env(safe-area-inset-bottom));word-break:keep-all;font:500 15px/1.5 var(--ui);font-variant-numeric:tabular-nums}
+.bank138 header,.bank138 .pair138{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;color:#bac6c6;font-size:14px;margin:6px 0}
+.bank138 .pair138 b{text-align:right;margin-left:auto;overflow-wrap:anywhere;color:#f2ebde}
+.bank138 header button,.bank138 .exit138{background:none;padding:0;min-height:44px;color:#c2dcd3;border:0;font:600 14px var(--ui)}
+#modal .bank138 article{padding:16px;margin:14px 0;border-radius:15px;background:#f7fcff08;border:1px solid #ffffff14}
+.bank138 h3{font:650 19px/1.5 var(--ui);margin:0;color:#f2e9da}
+.bank138 p,.bank138 small{font:500 14px/1.6 var(--ui);color:#bbc6c5;margin:5px 0 10px}
+.bank138 .rates138{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;margin-bottom:9px}
+.bank138 .rates138 b,#quote138 .pair138:last-child b{color:#b0dbca;font-size:16px}
+.bank138 button.apply138{width:100%;min-height:46px;background:#acd4c317;border:1px solid #b8e2d030;color:#bfe0d3;font:650 15px var(--ui);border-radius:10px}
+.bank138 .exit138{display:block;margin:6px 0 0 auto;color:#e0a49a;padding:0 4px}
+.bank138 progress{display:block;width:100%;height:5px;margin:12px 0;accent-color:#a1cebc}
+#modal .bank138 .tabs{display:grid;width:100%;grid-template-columns:1fr 1fr;gap:4px;margin:15px 0}
+#modal .bank138 .tabs button{min-height:46px;height:auto;font:600 14px/1.4 var(--ui);padding:5px;width:100%;min-width:0;white-space:normal}
+#modal .bank138 .tabs button[aria-pressed=true]{background:#b3d8c9;color:#16271e;border-radius:9px}
+#modal .bank138 .chips{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:9px}
+#modal .bank138 .chips button{padding:0;min-height:44px;font-size:14px}
+#modal .bank138 .krw-line input{width:100%;min-width:0;font-size:16px}
+#modal .bank138 button:disabled{opacity:.55}
+#setup[data-stage=path]:has(#direction:not([hidden])) .portrait-stage{flex:0 0 clamp(168px,33dvh,420px)}
+@media(max-height:760px){
+ #setup[data-stage=path]:has(#direction:not([hidden])) .portrait-stage{flex-basis:clamp(145px,27dvh,205px)}
+ #setup[data-stage=path] #characterForm{margin-top:-36px;gap:12px}
+ #setup[data-stage=path] #characterForm #direction{gap:10px}
+}
+#modal .bank138>.big-button{width:100%;min-height:50px}
+#modal .bank138 article.order{display:block}
+#modal .bank138 .krw-line input:focus{outline:0}
+#modal .bank138 .krw-line:focus-within{outline:2px solid #b5d8cb}
+#setup[data-stage=path] #characterForm .new-heading #startPreview{text-align:center}
+
+@media(max-width:365px){
+ #modal.market-modal .category-nav[aria-label="투자 종류"]:has(:nth-child(7)) button{flex-basis:23%}
+}

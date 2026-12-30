@@ -6,7 +6,7 @@
 <link rel="preload" as="font" href="story.woff" type="font/woff" crossorigin>
 <link rel="preload" as="font" href="pretendard.woff2" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="portrait-twilight.webp">
-<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="diary.css"><link rel="stylesheet" href="cinema.css?v=efd282593b6c"></head>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="diary.css"><link rel="stylesheet" href="cinema.css?v=b6b936d561b2"></head>
 <body>
 <dialog id="investNotice" aria-labelledby="noticeTitle" aria-describedby="noticeBody">
   <div class="notice-sky">
@@ -88,14 +88,22 @@
       <fieldset id="collegePick" hidden disabled>
         <legend>대학교</legend>
         <button type="button" id="campus" aria-haspopup="dialog">학교 선택</button>
-        <p id="tuitionHint"></p>
       </fieldset>
       <fieldset id="shiftPick" hidden disabled>
         <legend>아르바이트 <span id="firstHourly" aria-live="polite"></span></legend>
         <span class="choice"><select id="firstShift" aria-label="알바 선택" required></select></span>
         <div id="firstWeek"></div>
       </fieldset>
-      <small id="pathHint"></small>
+      <details id="firstDetails" hidden>
+        <summary>상세 설정</summary>
+        <div class="terms138">
+          <div id="firstDuration"></div>
+          <small id="pathHint"></small>
+          <p id="tuitionHint"></p>
+          <div id="firstLoad"></div>
+        </div>
+      </details>
+      <p id="firstRisk" role="status"></p>
       <dl id="payPreview" aria-live="polite" aria-atomic="true" aria-label="첫 달 예상 수지"></dl>
     </div>
     <button class="start-key" type="submit"><b id="startLabel">다음</b><span data-icon="arrow" data-size="20"></span></button>
