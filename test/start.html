@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="ko">
+<head><meta name="robots" content="noindex,nofollow"><meta property="og:url" content="https://orbitfoundry360.github.io/test/"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#171a1d"><title>BACKSPACE : 다시 스물</title><meta name="description" content="다시 쓰는 투자일지"><meta property="og:title" content="BACKSPACE : 다시 스물"><meta property="og:description" content="다시 쓰는 투자일지"><meta property="og:image" content="https://orbitfoundry360.github.io/assets/room.webp"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="BACKSPACE : 다시 스물"><meta name="twitter:description" content="다시 쓰는 투자일지"><link rel="icon" href="favicon.png" type="image/png" sizes="64x64"><link rel="apple-touch-icon" href="touch.png"><link rel="manifest" href="game.webmanifest"><link rel="preload" as="script" href="jy-games.js">
+<link rel="modulepreload" href="game.js">
+<link rel="preload" as="font" href="keys.woff" type="font/woff" crossorigin>
+<link rel="preload" as="font" href="story.woff" type="font/woff" crossorigin>
+<link rel="preload" as="font" href="pretendard.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="portrait-twilight.webp">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="diary.css"><link rel="stylesheet" href="cinema.css?v=dd15d47a5b73"></head>
+<body>
+<dialog id="investNotice" aria-labelledby="noticeTitle" aria-describedby="noticeBody">
+  <div class="notice-sky">
+    <button type="button" class="dialog-close" id="noticeClose" aria-label="동의하지 않고 닫기"></button>
+    <h2 id="noticeTitle" tabindex="-1" autofocus>시작하기 전에</h2>
+  </div>
+  <div id="noticeBody">
+    <p><strong>실제 투자를 권유하지 않아요.</strong></p>
+    <p>과거 주가와 월별 시세는 실제 기록을 바탕으로 해요. 일부 가격과 생활비는 추정치예요. 가상 미래는 실제 시장을 예측한 결과가 아니에요.</p>
+    <p>게임 속 거래는 모두 가상이에요. 과거 성과나 게임 결과가 실제 수익을 보장하지 않아요. 실제 투자에는 원금 손실 위험이 있어요.</p>
+  </div>
+  <button type="button" id="noticeAgree">동의하고 시작하기</button>
+  <button type="button" id="noticeCancel">지금은 시작하지 않기</button>
+</dialog>
+<section id="beforeTitle" hidden>
+  <p>게임을 시작하려면 투자 안내를 확인해 주세요.</p>
+  <button type="button" id="reviewNotice">투자 안내 다시 보기</button>
+</section>
+<script src="jy-games.js"></script>
+
+<main>
+<section hidden id="titleScreen" aria-labelledby="gameTitle">
+  <div class="skyline" aria-hidden="true">
+    <div id="titleArt"></div>
+    <span class="fireflies"></span><span class="shooting-star"></span>
+  </div>
+  <button id="titleInfo" type="button" aria-label="설정, 게임 지원 및 개인정보처리방침" aria-haspopup="dialog">
+    <i data-icon="adjustments" data-size="22"></i>
+  </button>
+  <button id="titleMusic" type="button" data-music aria-label="게임 소리" aria-pressed="true">
+    <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 9h4l5-4v14l-5-4H3z"/><path class="waves" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="mute" d="m16 10 5 5m0-5-5 5"/>
+    </svg>
+  </button>
+  <div class="title-menu">
+    <h1 id="gameTitle" tabindex="-1" aria-label="BACKSPACE : 다시 스물"><span class="latin">BACKSPACE</span><span class="colon"> : </span><span class="korean"><b>다시 스물</b><i class="caret" aria-hidden="true"></i></span></h1>
+    <div class="byline">다시 쓰는 투자일지</div>
+    <p class="title-question">과거를 다 안다면,<br>오늘은 어떻게 살고 있을까?</p>
+    <div id="titleActions">
+      <button id="resumeGame" type="button" aria-haspopup="dialog" disabled><i data-icon="play" data-size="19"></i>이어하기</button>
+      <button id="newGame" type="button"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2.5 8M12 7v5l3 2"/></svg>새로하기</button>
+    </div>
+    <div id="extraStarts" hidden><button id="challengeStart">도전 모드</button><button id="pastLives">지난 인생</button></div><div class="archive-line"><i data-icon="chart" data-size="16"></i>실제 과거 주가와 월별 시세 기록을 따라가요</div>
+    <p id="slotNotice" role="status"></p>
+  </div>
+</section>
+<section id="setup" hidden aria-labelledby="setupTitle">
+  <div class="portrait-stage">
+    <canvas id="setupRoom" width="512" height="768" role="img" aria-label="스무 살의 작은 방"></canvas>
+    <button id="setupBack" type="button" aria-label="시작 화면으로 돌아가기"><i data-icon="back"></i></button>
+  </div>
+  <form id="characterForm" autocomplete="off">
+    <div class="new-heading">
+      <h2 id="setupTitle" tabindex="-1">스무 살의 나</h2>
+      <p id="startPreview" aria-live="polite"></p>
+    </div>
+    <div id="identity" class="setup-page">
+    <div class="person-row">
+      <label>이름<input id="charName" name="characterName" maxlength="20" placeholder="별명 입력" required></label>
+      <label>본가 지역<span class="choice"><select name="hometown" id="hometown"></select></span></label>
+    </div>
+    <fieldset id="dob82"><legend>생년월일 <small>선택 사항</small></legend>
+      <div class="trio" id="charBirth">
+        <span class="choice"><select id="birthYear" aria-label="태어난 연도"></select></span>
+        <span class="choice"><select id="birthMonth" aria-label="태어난 월"></select></span>
+        <span class="choice"><select id="birthDay" aria-label="태어난 일"></select></span>
+      </div>
+      <p id="birthHint" role="status"></p>
+    </fieldset>
+    <fieldset id="genderPick"><legend>성별</legend>
+      <div class="trio">
+        <label><input type="radio" name="gender" value="female" required><span>여성</span></label>
+        <label><input type="radio" name="gender" value="male"><span>남성</span></label>
+        <label><input type="radio" name="gender" value="unspecified" checked><span>선택 안 함</span></label>
+      </div>
+    </fieldset>
+    </div>
+    <div id="direction" class="setup-page" hidden>
+      <fieldset id="collegePick" hidden disabled>
+        <legend>대학교</legend>
+        <button type="button" id="campus" aria-haspopup="dialog">학교 선택</button>
+        <p id="tuitionHint"></p>
+      </fieldset>
+      <fieldset id="shiftPick" hidden disabled>
+        <legend>아르바이트 <span id="firstHourly" aria-live="polite"></span></legend>
+        <span class="choice"><select id="firstShift" aria-label="알바 선택" required></select></span>
+        <div id="firstWeek"></div>
+      </fieldset>
+      <small id="pathHint"></small>
+      <dl id="payPreview" aria-live="polite" aria-atomic="true" aria-label="첫 달 예상 수지"></dl>
+    </div>
+    <button class="start-key" type="submit"><b id="startLabel">다음</b><span data-icon="arrow" data-size="20"></span></button>
+  </form>
+</section>
+<div id="gameScreen" hidden>
+<div class="timebar">
+  <span id="age" class="age" title="세는나이 · 매년 1월에 한 살"></span>
+  <b id="date"></b>
+  <span class="mode" id="mode"></span>
+</div>
+<div id="play">
+  <figure class="room-picture">
+    <div class="room-art">
+      <canvas width="512" height="768" id="room" role="img" aria-label="주인공의 방"></canvas>
+      <span class="glass" id="glass" aria-hidden="true"></span>
+      <svg class="steam" aria-hidden="true" viewBox="0 0 26 48">
+        <g stroke="#fff8e6" stroke-width="2" stroke-linecap="round" fill="none">
+          <path class="wisp" d="M9 45c9-9-6-10-1-19"/><path class="wisp" d="M16 45c-6-9 7-12 1-20"/>
+        </g>
+      </svg>
+    </div>
+    <span class="motes" aria-hidden="true"></span>
+    <button class="room-notice" id="tuitionOpen" type="button" aria-haspopup="dialog" hidden></button>
+    <button class="room-notice" id="requestOpen" type="button" aria-haspopup="dialog" hidden></button>
+    <figcaption class="bubble"><span id="roomText"></span><span id="event" role="status" hidden></span><span id="waived" hidden></span></figcaption>
+  </figure>
+  <section class="hud" aria-labelledby="worthHeading">
+    <div class="score-label"><h2 id="worthHeading" aria-live="polite">내 순자산</h2></div>
+    <button id="net" type="button" aria-haspopup="dialog"></button>
+    <div id="openingBudget"><span id="firstMargin"></span><b id="firstBalance"></b></div>
+    <button type="button" id="change" aria-haspopup="dialog" title="순자산 변동 내역" hidden>
+
+      <span>지난달 대비</span><b></b><em></em>
+    </button>
+    <div class="goal-meter" role="button" tabindex="0" aria-label="개인 목표 설정">
+      <i aria-hidden="true" class="sprite prize" data-icon="flag"></i>
+      <div class="goal-line"><b id="target"></b><em id="goalPct" aria-hidden="true"></em><span id="remaining"></span></div>
+      <div class="track" role="progressbar" aria-label="다음 목표 진행률" aria-valuemin="0" aria-valuemax="100"><span id="progress"></span></div>
+    </div>
+    <div class="cash-row">
+      <button id="creditOpen" aria-label="현금과 신용대출" aria-haspopup="dialog"><span class="cash-key"><i aria-hidden="true" class="sprite wallet" data-icon="wallet"></i><span id="cashLabel">현금</span></span><b id="cash"></b></button>
+      <button id="workOpen" type="button" aria-haspopup="dialog"><span class="cash-key"><i aria-hidden="true" class="sprite earn" data-icon="earn"></i><span id="incomeTitle"></span></span><b id="salary"></b></button>
+      <button id="expenseOpen" type="button" aria-haspopup="dialog"><span class="cash-key"><i aria-hidden="true" class="sprite bank" data-icon="bank"></i><span id="billTitle">생활비</span></span><b id="cost"></b></button>
+    </div>
+    <div class="pad">
+      <button id="invest" aria-haspopup="dialog"><i class="action-art" data-icon="exchange"></i>투자하기</button>
+      <button id="next" title="꾹 누르면 빠르게 진행"><i class="action-art" data-icon="forward"></i><span id="skipCount" aria-hidden="true"></span><span class="next-face"><span id="nextLabel">다음 달</span><small id="nextHint" hidden></small></span></button>
+    </div>
+    <button id="basket" type="button" aria-haspopup="dialog"></button>
+  </section>
+</div>
+<section id="ending" hidden></section>
+<button id="lifeOpen" aria-haspopup="dialog"><i data-icon="house" data-size="19"></i>내 생활</button>
+<button id="menuOpen" aria-haspopup="dialog" aria-label="게임 메뉴"><i aria-hidden="true"></i></button>
+<div id="saved" role="alert" hidden>저장 공간이 부족해요. 저장 공간을 확인해 주세요.</div>
+</div>
+</main>
+<dialog id="gameMenu" aria-labelledby="menuName">
+  <div class="modal-header"><h2 id="menuName">메뉴와 설정</h2><button class="dialog-close" id="menuClose" aria-label="닫기"></button></div>
+  <div class="notebook-body">
+    <section class="diary-clock" aria-label="게임 진행">
+      <div><b id="diaryUntil"></b><strong id="diaryLeft"></strong></div>
+      <div class="time-track"><i id="diaryElapsed"></i></div>
+      <small id="diaryEnd"></small>
+    </section>
+    <div id="portfolioMix" hidden><div id="allocationStrip" aria-hidden="true"></div><div class="allocation" id="allocationLegend" aria-label="자산 구성"></div></div>
+    <nav class="notebook-grid" aria-label="기록과 자산">
+      <button id="album82"><i data-icon="album"></i>나의 기록</button>
+      <button id="recordOpen"><i data-icon="prize"></i>달성 기록</button>
+      <button id="wealthOpen"><i data-icon="podium"></i>자산 순위<small id="wealthMark"></small></button>
+      <button id="power82"><i data-icon="wallet"></i>구매력 비교</button>
+    </nav>
+    <button id="time125" class="pace-link">시간과 기록<small>되돌리기 · 분기 저장</small></button>
+    <button id="pace82" class="pace-link"><i data-icon="clock"></i>빠른 진행<small>기간 선택</small></button>
+    <div id="menuPreferences"><h3>소리와 영상</h3>
+      <section id="preferences" aria-label="소리와 영상">
+        <button id="menuMusic" data-music aria-pressed="true"><i data-icon="audio" data-size="19"></i>전체 소리<span aria-hidden="true"></span></button>
+
+        <button type="button" id="bg89" aria-pressed="true">배경음악<span aria-hidden="true"></span></button>
+        <button type="button" id="fx89" aria-pressed="true">효과음<span aria-hidden="true"></span></button>
+        <div class="effect-volume">
+          <label for="effectLevel">효과음 크기</label>
+          <input id="effectLevel" type="range" min="0" max="100" step="5" value="35">
+          <output id="effectPercent" for="effectLevel">35%</output>
+        </div>
+        <button type="button" id="amb89" aria-pressed="true">환경음<span aria-hidden="true"></span></button>
+        <button type="button" id="vibe89" aria-pressed="true">진동<span aria-hidden="true"></span></button>
+        <button id="autoFilm" type="button" aria-pressed="true"><i data-icon="video" data-size="19"></i>영상 자동 재생<span aria-hidden="true"></span></button>
+      </section>
+    </div>
+    <section class="guide-links"><h3>도움말과 정보</h3>
+    <nav class="reference-links" aria-label="자료와 도움말">
+      <button id="letterOpen" aria-haspopup="dialog" type="button"><i data-icon="letter" data-size="19"></i>만든이의 편지</button>
+      <button id="sourcesOpen"><i data-icon="chart" data-size="19"></i>시세와 물가 출처</button>
+      <button id="shop125">광고 제거 · 완전판</button>
+      <button id="contentReset126" hidden>새 인생에 기본 자료 사용</button>
+      <button id="privacy125" hidden>광고 개인정보 설정</button>
+      <button id="supportOpen" type="button" aria-haspopup="dialog"><i data-icon="help" data-size="19"></i>게임 지원</button>
+      <button id="privacyOpen" type="button" aria-haspopup="dialog"><i data-icon="privacy" data-size="19"></i>개인정보처리방침</button>
+    </nav></section>
+    <a id="roomSource" target="_blank" rel="noreferrer" hidden></a>
+    <button id="returnTitle"><i data-icon="game"></i>시작 화면으로</button>
+  </div>
+</dialog>
+<dialog id="savePicker" aria-labelledby="pickerHeading">
+  <div class="modal-header"><h2 id="pickerHeading">이어하기</h2><button class="dialog-close" id="pickerClose" aria-label="닫기"></button></div>
+  <p id="pickerNotice" role="status"></p>
+  <section id="slotList" aria-label="저장 슬롯"></section>
+</dialog>
+<dialog id="letterDialog" aria-labelledby="letterHeading">
+  <div class="paper-scroll" tabindex="-1" autofocus>
+    <article id="letterPage">
+      <div id="letterBody"></div>
+      <button id="letterDone" type="button">닫기</button>
+    </article>
+  </div>
+  <button type="button" id="letterClose" aria-label="편지 닫기"><svg width="19" height="19" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M4 16 16 4"/></svg></button>
+</dialog>
+<dialog id="openingDialog" aria-label="BACKSPACE : 다시 스물 · 프롤로그">
+  <div id="essay" hidden>
+    <div id="essayScroll" tabindex="0" role="region" aria-label="프롤로그">
+      <article id="essayBody"></article>
+    </div>
+    <button type="button" id="essayMusic" data-music aria-label="게임 소리" aria-pressed="true"></button>
+  </div>
+  <div id="saturday" tabindex="-1" hidden></div>
+  <div class="rewind" hidden>
+    <div class="night"></div>
+    <div class="wake-line" role="status" aria-atomic="true"><small></small><span></span></div>
+  </div>
+  <button type="button" data-skip>건너뛰기</button>
+</dialog>
+<dialog id="check82" aria-labelledby="checkLine82"><form method="dialog">
+  <p id="checkLine82"></p>
+  <div class="controls82"><button value="no" autofocus>취소</button><button value="yes">확인</button></div>
+</form></dialog>
+<dialog id="deleteDialog" aria-labelledby="deleteHeading" aria-describedby="deleteDescription"><form method="dialog">
+<div class="modal-header"><h2 id="deleteHeading">일기를 삭제할까?</h2><button class="dialog-close" type="submit" value="cancel" aria-label="닫기"></button></div><div class="dialog-body"><p id="deleteDescription"></p>
+<div class="delete-actions"><button value="cancel" autofocus>취소</button><button id="deleteYes" type="button">삭제하기</button></div></div></form></dialog>
+<dialog id="collegeDialog" aria-labelledby="collegeTitle">
+  <div class="modal-header"><h2 id="collegeTitle">학교 선택</h2><button type="button" class="dialog-close" id="collegeClose" aria-label="닫기" autofocus></button></div>
+  <input id="findCollege" aria-label="학교 이름 검색" type="search" placeholder="학교 이름 검색" autocomplete="off">
+  <div class="controls82"><select id="area82" aria-label="학교 지역"></select><select id="sort82" aria-label="학교 정렬"><option>등록금 낮은 순</option><option>학교 이름순</option></select></div><div id="schoolHead"><span id="schoolCount"></span><span id="rateTitle"></span></div>
+  <div id="schoolList"></div>
+</dialog>
+<dialog id="fundingDialog" aria-labelledby="fundTitle">
+  <div class="modal-header"><h2 id="fundTitle"></h2><button type="button" class="dialog-close" id="fundClose" aria-label="정산하지 않고 닫기"></button></div>
+  <div class="fund-body">
+    <div class="fund-total"><small id="fundWhen"></small><strong id="fundGap"></strong><p id="fundNote"></p></div>
+    <p>고른 순서대로 필요한 만큼만 팔아요.</p>
+    <div id="fundChoices" role="group" aria-label="매도할 종목"></div>
+    <div class="fund-pay">
+      <p id="fundStatus" role="status"></p>
+      <button id="fundConfirm" type="button" disabled></button>
+      <button id="fundCancel" type="button"></button>
+    </div>
+  </div>
+</dialog>
+<dialog id="modal" aria-labelledby="modalTitle"><div class="modal-header"><button type="button" id="backToList" hidden><i data-icon="back"></i>종목 목록</button><button id="returnMenu" type="button" hidden aria-label="메뉴로 돌아가기"><i data-icon="back" data-size="20"></i></button><h2 id="modalTitle"></h2><button id="close" class="dialog-close" type="button" aria-label="닫기"></button></div><div id="modalBody" class="dialog-body"></div></dialog>
+<script type="module" src="game.js"></script>
+<script defer src="install.js"></script>
+</body></html>

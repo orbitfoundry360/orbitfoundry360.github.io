@@ -9,7 +9,11 @@ self.addEventListener('install',event=>{
     const cache=await caches.open(name);
     // Bound downloads on slower phones. Previously viewed resources can use the HTTP cache.
     const queue=Array.from(urls).filter(url=>!isOptionalArt(url));
-    for(let i=0;i<queue.length;i+=6)await cache.addAll(queue.slice(i,i+6));
+    // Revalidate styles when installing a release, even on a warm HTTP cache.
+    for(let i=0;i<queue.length;i+=6){
+      const batch=queue.slice(i,i+6).map(url=>url.endsWith('.css')?new Request(url,{cache:'no-cache'}):url);
+      await cache.addAll(batch);
+    }
   })());
 });
 self.addEventListener('activate',event=>{

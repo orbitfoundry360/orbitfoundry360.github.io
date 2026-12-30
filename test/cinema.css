@@ -1308,8 +1308,8 @@ body:has(dialog[open]) > .moment89 {display:none}
 #titleScreen #gameTitle .latin{font:900 1.01em/1.3 Pretendard,sans-serif;letter-spacing:-.035em}
 #titleScreen #gameTitle .colon{font:650 .8em/1.3 Pretendard,sans-serif;margin:0 .4em;align-self:center;color:#dec9ad;transform:translateY(-.035em)}
 /* Keep the starting edge still as the Korean word is erased and retyped. */
-#titleScreen #gameTitle .korean{font:780 .81em/1.3 Pretendard,sans-serif;letter-spacing:-.035em;
- width:3.55em;text-align:left;white-space:pre;transform:translateY(-.105em)}
+#titleScreen #gameTitle .korean{font:780 .63em/1.3 Pretendard,sans-serif;letter-spacing:-.035em;
+ width:3.55em;text-align:left;white-space:pre;transform:translateY(-.23em)}
 #titleScreen #gameTitle b{font:inherit}
 #titleScreen .byline{font:400 clamp(13px,3.75vw,17px)/1.6 var(--heading);letter-spacing:.15em;padding-left:.15em;
  color:#ecd7b6;margin-top:6px;text-shadow:0 1px 8px #101520}
