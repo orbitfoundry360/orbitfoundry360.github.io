@@ -1555,3 +1555,6 @@ body:has(dialog[open]) > .moment89 {display:none}
 #modal .folio-item .folio-copy strong{color:#f0d2a5}
 #modal .folio .folio-item{padding:13px 0;gap:14px}
 #modal .folio .folio-item:active{background:#ffffff09}
+
+.power136{color:#d8e6df;font:500 15px/1.55 var(--ui);margin:4px 0 12px;word-break:keep-all;overflow-wrap:anywhere}
+.power136 small{display:block;font-size:13px;color:#bdc9c9}
