@@ -1306,10 +1306,12 @@ body:has(dialog[open]) > .moment89 {display:none}
 }
 #titleScreen #gameTitle{align-items:baseline;padding-right:.14em}
 #titleScreen #gameTitle .latin{font:900 1.01em/1.3 Pretendard,sans-serif;letter-spacing:-.035em}
-#titleScreen #gameTitle .colon{font-size:.89em;margin:0 .32em;align-self:center;color:#dec9ad}
-#titleScreen #gameTitle .korean{width:4.23em;text-align:left;white-space:pre}
+#titleScreen #gameTitle .colon{font:650 .8em/1.3 Pretendard,sans-serif;margin:0 .4em;align-self:center;color:#dec9ad;transform:translateY(-.035em)}
+/* Keep the starting edge still as the Korean word is erased and retyped. */
+#titleScreen #gameTitle .korean{font:780 .84em/1.3 Pretendard,sans-serif;letter-spacing:-.035em;
+ width:3.55em;text-align:left;white-space:pre;transform:translateY(-.06em)}
 #titleScreen #gameTitle b{font:inherit}
-#titleScreen .byline{font:400 clamp(14px,4.12vw,19px)/1.6 var(--heading);letter-spacing:.15em;padding-left:.15em;
+#titleScreen .byline{font:400 clamp(13px,3.75vw,17px)/1.6 var(--heading);letter-spacing:.15em;padding-left:.15em;
  color:#ecd7b6;margin-top:6px;text-shadow:0 1px 8px #101520}
 #titleScreen .title-question{font:400 clamp(15px,4.1vw,19px)/1.68 var(--heading);text-shadow:0 1px 5px #101520,0 0 14px #0b1117;
  color:#f6eee2;margin-top:clamp(24px,4.3dvh,44px);letter-spacing:-.02em}
