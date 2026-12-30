@@ -447,7 +447,7 @@ var AA=A=>Number(A.slice(0,4))*12+Number(A.slice(5,7))-1,pA=A=>Math.floor(A/12)+
       </button>
       <button type="button" id="modes125">
         <span class="life-art"><img src="film/chapter-station.webp" alt=""></span>
-        <span class="life-label">완전판</span>
+        <span class="life-label">완전판 · 유료</span>
         <b>특별한 인생 ${O}</b>
         <span class="life-caption">${U0.map(k=>k.name).join(" · ")}</span>
       </button>
