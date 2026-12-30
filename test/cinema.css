@@ -1093,9 +1093,10 @@ body:has(dialog[open]) > .moment89 {display:none}
   background:#1b2023;
 }
 #modal[data-scene=story][open] .modal-header::before{
-  inset:0;transform:none;aspect-ratio:auto;
-  background:linear-gradient(90deg,#1b2023 28%,#1b2023cf 36%,#1b202305 56%,transparent 82%,#14191d4d),
-             var(--choice-image,none) right 57% / 72% auto no-repeat;
+  /* Keep the image between the heading and the close control. */
+  inset:0 48px 0 0;transform:none;aspect-ratio:auto;
+  background:linear-gradient(90deg,#1b2023 28%,#1b2023cc 36%,transparent 53%,transparent 91%,#1b2023),
+             var(--choice-image,none) right center / 72% auto no-repeat;
 }
 #modal[data-scene=story] .dialog-close{background-color:#11191cb8}
 @media(max-height:480px){
