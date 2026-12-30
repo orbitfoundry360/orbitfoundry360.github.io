@@ -3069,12 +3069,6 @@ button.life125{display:flex;align-items:center;text-align:left;gap:12px;font-siz
 #msg125{color:#f2cfac}
 .edition125 input,.edition125 select,.edition125 option{color-scheme:dark}
 #privacy125[hidden]{display:none}
-.edition125 .cinema128,button.cinema128{display:block;width:100%;text-align:left;margin:0 0 18px;padding:0 15px 16px;background:#252e33;color:#d2dad7;font-size:14px;font-weight:400;line-height:1.55;border:1px solid #ffffff16;border-radius:15px;overflow:hidden;text-wrap:pretty}
-.cinema128 img{display:block;width:calc(100% + 30px);max-width:none;aspect-ratio:3;object-fit:cover;margin:0 -15px 12px}
-.cinema128 span{display:flex;gap:5px;align-items:baseline;justify-content:space-between;flex-wrap:wrap;margin-bottom:4px}
-.cinema128 b{font:600 clamp(18px,5vw,24px)/1.5 "Evening Pages",serif;color:#fff4de}
-.cinema128 span small{font:500 12px Pretendard;color:#d0d8d5}
-.cinema128 i{font-style:normal;color:#e6c695}
 
 /* Lifetime: retain the existing controls and let the diary carry the detail. */
 #pace133:not([hidden]),.plans133>div{display:flex;align-items:center;justify-content:space-between;gap:10px;font:600 14px/1.55 Pretendard,sans-serif}
