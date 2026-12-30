@@ -3091,3 +3091,35 @@ button.life125{display:flex;align-items:center;text-align:left;gap:12px;font-siz
 .card133{display:grid;grid-template-columns:80px 1fr;gap:6px 14px;padding:14px 0}
 .card133>:first-child{width:80px;height:80px;grid-row:span 2}
 .card133 p{margin:0}
+#rail134{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;height:40px;padding:0 12px;background:#151c22;border:0;border-radius:8px;color:#f2ede5;margin:5px 0 8px;font:500 14px/1.4 var(--ui);box-shadow:none}
+#rail134 b,.issue134 article>small{color:var(--desk134);font-size:13px;white-space:nowrap}
+[data-d="0"]{--desk134:#dac19a}[data-d="1"]{--desk134:#adcce0}[data-d="2"]{--desk134:#a8c6af}[data-d="3"]{--desk134:#c8bfde}
+#rail134 span{flex:1;overflow:hidden;white-space:nowrap;text-align:left;border-left:1px solid #ffffff30}
+#rail134 i{display:inline-block;padding-left:10px;font-style:normal}
+#rail134 em{font:20px var(--ui)}
+.issue134 header{display:flex;justify-content:space-between;align-items:center}
+.issue134 article{border-top:1px solid #fff2;margin-top:20px;padding-top:18px}
+.issue134 article h3{font:600 19px/1.55 var(--heading);margin:6px 0;color:#f5efe3}
+.issue134 article p{font:400 15px/1.78 var(--ui);margin:6px 0 12px;color:#dadcda}
+.issue134 button,.issue134 select{width:auto;padding:7px 12px;margin-right:6px;border:0;border-radius:6px;color:#dee5e4;background:#323d44;font:500 14px/1.5 var(--ui)}
+.issue134 article details{color:#afb9bc;margin-top:12px;font-size:13px}
+#modal .board134{display:grid;gap:11px;min-width:0;grid-template-columns:minmax(0,1fr);padding-bottom:18px;line-height:1.55}
+#modal .board134 h3,#modal .board134 h4{margin:0;color:inherit}
+#modal .firm134{display:grid;gap:8px;padding:15px;background:rgba(140,148,132,.09);border:1px solid rgba(132,142,134,.22);border-radius:14px;font-size:14px}
+#modal .line134{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:13px;line-height:1.65}
+#modal .line134 span{opacity:.78}
+#modal .line134 strong{margin-left:auto;text-align:right;overflow-wrap:anywhere}
+#modal .board134 button,#modal .board134 input,#modal .board134 select{border:1px solid rgba(127,137,128,.35);border-radius:11px;padding:12px 14px;background:rgba(133,148,137,.1);font:inherit;color:inherit;min-height:44px;max-width:100%;width:100%;font-size:14px}
+#modal .board134 input,#modal .board134 select{margin-top:6px;background:#f8f6ef;color:#252e36}
+#modal .board134 .company134{text-align:left;display:grid;gap:6px;padding:15px}
+#modal .board134 .company134>strong{font-size:18px}
+#modal .board134 .accent134{background:#365953;color:white}
+#modal .board134 .sub134{background:none;text-align:left;border:none;font-size:13px;padding:6px}
+#modal .board134 .danger134{background:none;color:#bd6655;font-size:13px}
+#modal .board134 small,#modal .board134 p,#modal .board134 label,#modal .firm134 p{font-size:13px;line-height:1.7;opacity:.87;margin:0;word-break:keep-all}
+#modal .board134 summary,#modal .firm134 summary{font-size:14px;cursor:pointer;padding:12px 0}
+.boardArt134{background-image:url('film/board134.webp');background-size:300% 300%;background-position:var(--x) var(--y);display:block;width:100%;aspect-ratio:16/9;border-radius:14px}
+#modal #back134{white-space:nowrap;flex:none}
+#modal #date134{min-width:0;flex:1}
+#modal .issue134 header{align-items:center}
+@media(prefers-reduced-motion:reduce){#modal #rail134 i{max-width:100%;overflow:hidden;text-overflow:ellipsis}}
