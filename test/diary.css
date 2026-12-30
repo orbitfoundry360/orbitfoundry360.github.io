@@ -3075,3 +3075,19 @@ button.life125{display:flex;align-items:center;text-align:left;gap:12px;font-siz
 .cinema128 b{font:600 clamp(18px,5vw,24px)/1.5 "Evening Pages",serif;color:#fff4de}
 .cinema128 span small{font:500 12px Pretendard;color:#d0d8d5}
 .cinema128 i{font-style:normal;color:#e6c695}
+
+/* Lifetime: retain the existing controls and let the diary carry the detail. */
+#pace133:not([hidden]),.plans133>div{display:flex;align-items:center;justify-content:space-between;gap:10px;font:600 14px/1.55 Pretendard,sans-serif}
+#pace133{padding:12px 0}
+#speed133{color:#e8e4d9;background:#252e33;border:1px solid #ffffff25;border-radius:9px;padding:10px;font:inherit}
+.plans133{background:#92c8b40f;border-left:2px solid #94bcad;padding:10px 14px;margin:10px 0}
+.plans133 b{white-space:nowrap;color:#a9d5c6}
+.plans133>div+div{margin-top:6px}
+.still133{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
+.folio-item .still133{max-width:78px}
+.fifty133 img{width:100%;aspect-ratio:2;object-fit:cover;border-radius:12px}
+.edition125 .fifty133 p{font:400 17px/1.75 var(--heading);color:#f5e9d4;margin:18px 0}
+.edition125 .fifty133 small{display:block;line-height:1.75;margin-bottom:14px;color:#b9d8cc}
+.card133{display:grid;grid-template-columns:80px 1fr;gap:6px 14px;padding:14px 0}
+.card133>:first-child{width:80px;height:80px;grid-row:span 2}
+.card133 p{margin:0}
